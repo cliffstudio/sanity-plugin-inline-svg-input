@@ -1,6 +1,6 @@
 {
   "name": "@cliff-studio/sanity-plugin-inline-svg-input",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sanity Studio plugin to upload, sanitize and preview inline SVGs",
   "license": "MIT",
   "author": "Cliff Studio",

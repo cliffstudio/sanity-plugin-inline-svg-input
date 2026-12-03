@@ -1,7 +1,9 @@
 import { set, unset, defineType, definePlugin } from "sanity";
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { useState, useRef, useCallback } from "react";
-import { useToast, Card, Box, Flex, MenuButton, Menu, MenuItem, Button, Text } from "@sanity/ui";
+import { Card, Box, Flex, Button, Text } from "@sanity/ui";
+import { MenuButton, Menu, MenuItem } from "@sanity/ui/menu";
+import { useToast } from "@sanity/ui/toast";
 import { Icon } from "@sanity/icons";
 import DOMPurify from "dompurify";
 const UploadIcon = (props) => /* @__PURE__ */ jsx(Icon, { symbol: "upload", ...props }), ImageIcon = (props) => /* @__PURE__ */ jsx(Icon, { symbol: "image", ...props }), TrashIcon = (props) => /* @__PURE__ */ jsx(Icon, { symbol: "trash", ...props }), EllipsisVerticalIcon = (props) => /* @__PURE__ */ jsx(Icon, { symbol: "ellipsis-vertical", ...props }), SANITIZE_OPTIONS = { USE_PROFILES: { svg: !0, svgFilters: !0 } }, sanitizeSvg = (raw) => typeof raw != "string" ? "" : DOMPurify.sanitize(raw, SANITIZE_OPTIONS), looksLikeSvg = (text) => typeof text == "string" && /<svg[\s>]/i.test(text), PREVIEW_CLASS = "cliff-inline-svg-preview", SvgPreview = ({ value, className, style }) => value ? /* @__PURE__ */ jsxs(Fragment, { children: [
