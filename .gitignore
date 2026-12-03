@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output (not ignored - needed for GitHub installs)
+# dist/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# yalc
+.yalc/
+yalc.lock
