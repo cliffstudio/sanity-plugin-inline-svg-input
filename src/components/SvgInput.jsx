@@ -171,10 +171,10 @@ export const SvgInput = (props) => {
 						...CHECKERBOARD_STYLE,
 					}}
 				>
-					<Flex align="center" justify="center" style={{minHeight: 160}}>
+					<Flex align="center" justify="center" style={{height: 200}}>
 						<SvgPreview
 							value={value}
-							style={{maxWidth: '70%', maxHeight: 160, width: '100%'}}
+							style={{width: '70%', height: '100%'}}
 						/>
 					</Flex>
 				</Box>

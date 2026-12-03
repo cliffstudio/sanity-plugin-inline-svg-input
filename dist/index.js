@@ -8,19 +8,24 @@ import { Icon } from "@sanity/icons";
 import DOMPurify from "dompurify";
 const UploadIcon = (props) => /* @__PURE__ */ jsx(Icon, { symbol: "upload", ...props }), ImageIcon = (props) => /* @__PURE__ */ jsx(Icon, { symbol: "image", ...props }), TrashIcon = (props) => /* @__PURE__ */ jsx(Icon, { symbol: "trash", ...props }), EllipsisVerticalIcon = (props) => /* @__PURE__ */ jsx(Icon, { symbol: "ellipsis-vertical", ...props }), SANITIZE_OPTIONS = { USE_PROFILES: { svg: !0, svgFilters: !0 } }, sanitizeSvg = (raw) => typeof raw != "string" ? "" : DOMPurify.sanitize(raw, SANITIZE_OPTIONS), looksLikeSvg = (text) => typeof text == "string" && /<svg[\s>]/i.test(text), PREVIEW_CLASS = "cliff-inline-svg-preview", SvgPreview = ({ value, className, style }) => value ? /* @__PURE__ */ jsxs(Fragment, { children: [
   /* @__PURE__ */ jsx("style", { children: `
+				.${PREVIEW_CLASS} {
+					display: flex;
+					align-items: center;
+					justify-content: center;
+				}
 				.${PREVIEW_CLASS} svg {
 					display: block;
-					width: 100%;
-					height: 100%;
 					max-width: 100%;
 					max-height: 100%;
+					width: auto;
+					height: auto;
 				}
 			` }),
   /* @__PURE__ */ jsx(
     "div",
     {
       className: [PREVIEW_CLASS, className].filter(Boolean).join(" "),
-      style: { display: "flex", ...style },
+      style,
       dangerouslySetInnerHTML: { __html: sanitizeSvg(value) }
     }
   )
@@ -149,11 +154,11 @@ const UploadIcon = (props) => /* @__PURE__ */ jsx(Icon, { symbol: "upload", ...p
               minHeight: 200,
               ...CHECKERBOARD_STYLE
             },
-            children: /* @__PURE__ */ jsx(Flex, { align: "center", justify: "center", style: { minHeight: 160 }, children: /* @__PURE__ */ jsx(
+            children: /* @__PURE__ */ jsx(Flex, { align: "center", justify: "center", style: { height: 200 }, children: /* @__PURE__ */ jsx(
               SvgPreview,
               {
                 value,
-                style: { maxWidth: "70%", maxHeight: 160, width: "100%" }
+                style: { width: "70%", height: "100%" }
               }
             ) })
           }
